@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Container, Card, Button, Spinner, Alert, Row, Col } from 'react-bootstrap';
 import axios from 'axios';
-import ProductCard from '../components/ProductCard';
+import { useCart } from '../context/CartContext';
 
 interface Product {
   id: number;
@@ -16,6 +16,7 @@ interface Product {
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { addToCart } = useCart();
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -36,6 +37,12 @@ const ProductDetail: React.FC = () => {
       console.error(err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleAddToCart = () => {
+    if (product) {
+      addToCart(product);
     }
   };
 
@@ -83,14 +90,22 @@ const ProductDetail: React.FC = () => {
                 {product.price} ₴
               </Card.Text>
               <Card.Text className="mb-4">{product.description}</Card.Text>
-              <Button
-                variant="primary"
-                size="lg"
-                className="w-100"
-                onClick={() => setShowContact(true)}
-              >
-                Купити
-              </Button>
+              <div className="d-grid gap-2">
+                <Button
+                  variant="success"
+                  size="lg"
+                  onClick={handleAddToCart}
+                >
+                  🛒 Додати в кошик
+                </Button>
+                <Button
+                  variant="primary"
+                  size="lg"
+                  onClick={() => setShowContact(true)}
+                >
+                  Купити
+                </Button>
+              </div>
             </Card.Body>
           </Card>
         </Col>

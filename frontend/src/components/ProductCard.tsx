@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Card, Button, Modal } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
+import { useCart } from '../context/CartContext';
 
 interface Product {
   id: number;
@@ -18,6 +19,11 @@ interface ProductCardProps {
 const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const [showContact, setShowContact] = useState(false);
   const navigate = useNavigate();
+  const { addToCart } = useCart();
+
+  const handleAddToCart = () => {
+    addToCart(product);
+  };
 
   return (
     <>
@@ -38,6 +44,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             {product.price} ₴
           </Card.Text>
           <div className="d-grid gap-2">
+            <Button
+              variant="success"
+              onClick={handleAddToCart}
+            >
+              🛒 Додати в кошик
+            </Button>
             <Button
               variant="primary"
               onClick={() => setShowContact(true)}
